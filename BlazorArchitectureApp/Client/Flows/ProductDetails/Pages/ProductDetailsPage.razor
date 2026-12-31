@@ -1,0 +1,52 @@
+﻿@using BlazorArchitectureApp.Client.Flows.ProductDetails
+@using BlazorArchitectureApp.Client.Flows.ProductDetails.Pages.Modals
+@using Cypher.SeedWorks
+@inject NavigationManager NavigationManager
+
+<div class="container mt-8">
+     <h3 class="text-center pb-14">Product Details</h3>
+        <div class="row">
+            
+                <div class="col-6 w-auto pb-12 pe-10 text-center">
+                    <img src="@State.Product.Thumbnail" class="mw-100 border container-border-3 rounded-4 h-auto" />
+                </div>
+                <div class="col-6 ">
+                    <h4 class="fg-default-1">@State.Product.Title</h4>
+                    <div class="body-lg">@State.Product.Description</div>
+                    <div class="body-lg pt-4">Price: <span class="fg-success-2 ">₹ @State.Product.Price</span></div>
+                    @*<div class="body-lg pt-4">Discount: @State.Product.DiscountPercentage</div>
+                    <div class="body-lg pt-4">Brand: @State.Product.Brand</div>
+                    <div class="body-lg pt-4">Category: @State.Product.Category</div>
+                    <div class="body-lg pt-4">Rating: @State.Product.Rating</div>
+                    <div class="body-lg pt-4 pb-4">Stock: @State.Product.Stock</div>
+                   *@ <span class="pe-6">
+                        <Button Variant="ButtonVariant.Primary" Url="@(AppFlow.BaseUrl+"#update")">Update</Button>
+                    </span>
+                        <Button Variant="ButtonVariant.DangerPrimary" OnClick=@(e=> deleteModal.Open())>Delete</Button>
+                </div>             
+            
+        </div>
+    </div>
+    <DeleteProductModal @ref=deleteModal OnDelete="()=>Delete()">
+    </DeleteProductModal>
+@code {
+    [CascadingParameter]
+    ProductDetailsState State { get; set; }
+
+    [CascadingParameter]
+    AppFlow AppFlow { get; set; }
+
+    DeleteProductModal deleteModal;
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        State.OnChange += StateHasChanged;
+    }
+
+    void Delete()
+    {
+        AppFlow.Back();
+    }
+}

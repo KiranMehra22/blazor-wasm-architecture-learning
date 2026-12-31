@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.2.32526.322
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BlazorArchitectureApp.Server", "BlazorArchitectureApp\Server\BlazorArchitectureApp.Server.csproj", "{90C104AE-E776-4D2B-9F7D-BA2F4D4F5571}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BlazorArchitectureApp.Client", "BlazorArchitectureApp\Client\BlazorArchitectureApp.Client.csproj", "{C16FDCEE-81C9-45A4-85C1-AA2616151AB0}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BlazorArchitectureApp.Shared", "BlazorArchitectureApp\Shared\BlazorArchitectureApp.Shared.csproj", "{B0305C6B-92CF-456C-BF57-299636DA8C67}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{90C104AE-E776-4D2B-9F7D-BA2F4D4F5571}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{90C104AE-E776-4D2B-9F7D-BA2F4D4F5571}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{90C104AE-E776-4D2B-9F7D-BA2F4D4F5571}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{90C104AE-E776-4D2B-9F7D-BA2F4D4F5571}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C16FDCEE-81C9-45A4-85C1-AA2616151AB0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C16FDCEE-81C9-45A4-85C1-AA2616151AB0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C16FDCEE-81C9-45A4-85C1-AA2616151AB0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C16FDCEE-81C9-45A4-85C1-AA2616151AB0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B0305C6B-92CF-456C-BF57-299636DA8C67}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B0305C6B-92CF-456C-BF57-299636DA8C67}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B0305C6B-92CF-456C-BF57-299636DA8C67}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B0305C6B-92CF-456C-BF57-299636DA8C67}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A3CEB002-D1E4-41E5-B492-7E7F37FBB734}
+	EndGlobalSection
+EndGlobal
