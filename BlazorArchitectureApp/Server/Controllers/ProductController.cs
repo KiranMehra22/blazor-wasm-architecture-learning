@@ -1,4 +1,4 @@
-using BlazorArchitectureApp.Models;
+﻿using BlazorArchitectureApp.Models;
 using BlazorArchitectureApp.Shared.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -50,13 +50,13 @@ namespace BlazorArchitectureApp.Server.Controllers
                     Title = "iPhone 9",
                     Description = "An apple mobile which is nothing like apple",
                     Price = 549,
-                    Thumbnail = "https://dummyjson.com/image/i/products/1/thumbnail.jpg",
+                    Thumbnail = "images/product-1.svg",
                     Images = new List<string>()
                     {
-                        "https://dummyjson.com/image/i/products/1/1.jpg",
-                        "https://dummyjson.com/image/i/products/1/2.jpg",
-                        "https://dummyjson.com/image/i/products/1/4.jpg",
-                        "https://dummyjson.com/image/i/products/1/thumbnail.jpg"
+                        "images/product-1.svg",
+                        "images/product-1.svg",
+                        "images/product-1.svg",
+                        "images/product-1.svg"
                     }
                 },
                 new ProductModel()
@@ -65,13 +65,13 @@ namespace BlazorArchitectureApp.Server.Controllers
                     Title = "iPhone X",
                     Description = "SIM-Free, Model A19211 6.5-inch Super Retina HD display with OLED technology A12 Bionic chip with ...",
                     Price = 899,
-                    Thumbnail = "https://dummyjson.com/image/i/products/2/thumbnail.jpg",
+                    Thumbnail = "images/product-2.svg",
                     Images = new List<String>()
                     {
-                        "https://dummyjson.com/image/i/products/2/1.jpg",
-                        "https://dummyjson.com/image/i/products/2/2.jpg",
-                        "https://dummyjson.com/image/i/products/2/3.jpg",
-                        "https://dummyjson.com/image/i/products/2/thumbnail.jpg"
+                        "images/product-2.svg",
+                        "images/product-2.svg",
+                        "images/product-2.svg",
+                        "images/product-2.svg"
                     }
                 },
                 new ProductModel()
@@ -80,10 +80,10 @@ namespace BlazorArchitectureApp.Server.Controllers
                     Title = "Samsung Universe 9",
                     Description = "Samsung's new variant which goes beyond Galaxy to the Universe",
                     Price = 1249,
-                    Thumbnail = "https://dummyjson.com/image/i/products/3/thumbnail.jpg",
+                    Thumbnail = "images/product-3.svg",
                     Images = new List<string>()
                     {
-                        "https://dummyjson.com/image/i/products/3/1.jpg"
+                        "images/product-3.svg"
                     }
                 },
                 new ProductModel()
@@ -92,14 +92,14 @@ namespace BlazorArchitectureApp.Server.Controllers
                     Title = "OPPOF19",
                     Description = "OPPO F19 is officially announced on April 2021.",
                     Price = 280,
-                    Thumbnail = "https://dummyjson.com/image/i/products/4/thumbnail.jpg",
+                    Thumbnail = "images/product-4.svg",
                     Images = new List<string>()
                     {
-                        "https://dummyjson.com/image/i/products/4/1.jpg",
-                        "https://dummyjson.com/image/i/products/4/2.jpg",
-                        "https://dummyjson.com/image/i/products/4/3.jpg",
-                        "https://dummyjson.com/image/i/products/4/4.jpg",
-                        "https://dummyjson.com/image/i/products/4/thumbnail.jpg"
+                        "images/product-4.svg",
+                        "images/product-4.svg",
+                        "images/product-4.svg",
+                        "images/product-4.svg",
+                        "images/product-4.svg"
                     }
                 },
             };
