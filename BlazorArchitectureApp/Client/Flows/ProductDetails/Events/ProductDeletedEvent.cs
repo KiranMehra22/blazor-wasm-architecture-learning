@@ -1,4 +1,3 @@
-﻿using Cypher.SeedWorks;
 
 namespace BlazorArchitectureApp.Client.Flows.ProductDetails.Events
 {

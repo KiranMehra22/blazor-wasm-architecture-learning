@@ -1,7 +1,5 @@
-﻿using BlazorArchitectureApp.Client.Flows.ProductDetails.Events;
+using BlazorArchitectureApp.Client.Flows.ProductDetails.Events;
 using BlazorArchitectureApp.Models;
-using Cypher.SeedWorks;
-using Zero.SharedKernel.Types.Result;
 
 namespace BlazorArchitectureApp.States
 {

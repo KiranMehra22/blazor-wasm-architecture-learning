@@ -1,5 +1,4 @@
-﻿using BlazorArchitectureApp.Models;
-using Cypher.SeedWorks;
+using BlazorArchitectureApp.Models;
 
 namespace BlazorArchitectureApp.Client.Flows.ProductDetails.Events
 {

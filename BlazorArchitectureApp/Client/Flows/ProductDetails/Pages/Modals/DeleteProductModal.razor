@@ -1,59 +1,71 @@
-﻿<Modal @ref=modal ModalContentClass="container-bg-1 rounded-5 p-7">
-    @if (string.IsNullOrEmpty(errorMessage))
-    {
-        <p class="mb-4">Are you sure you want to delete this product?</p>
-        <div class="d-flex flex-row-reverse gap-4">
-            <Button Variant="ButtonVariant.DangerPrimary" Disabled=isDeleting OnClick="() => Delete()">@(isDeleting ? "Deleting" : "Delete")</Button>
-            <Button Variant="ButtonVariant.Secondary" OnClick="()=>modal.Close()">Cancel</Button>
+@if (isOpen)
+{
+    <div class="modal d-block" tabindex="-1" role="dialog" aria-modal="true" aria-label="Delete product">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    @if (errorMessage is null)
+                    {
+                        <p class="mb-0">Are you sure you want to delete this product?</p>
+                    }
+                    else
+                    {
+                        <p class="text-danger mb-0">@errorMessage</p>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" disabled="@isDeleting" @onclick="Close">Cancel</button>
+                    @if (errorMessage is null)
+                    {
+                        <button type="button" class="btn btn-danger" disabled="@isDeleting" @onclick="Delete">
+                            @(isDeleting ? "Deleting" : "Delete")
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn btn-primary" @onclick="() => errorMessage = null">Retry</button>
+                    }
+                </div>
+            </div>
         </div>
-    }
-    else
-    {
-        <p class="mb-4 fg-danger-1">@errorMessage</p>
-        <div class="d-flex flex-row-reverse gap-4">
-            <Button Variant="ButtonVariant.Secondary" OnClick="()=>Retry()">Retry</Button>
-        </div>
-    }   
-</Modal>
+    </div>
+    <div class="modal-backdrop show"></div>
+}
 
 @code {
-    Modal modal;
+    bool isOpen;
     bool isDeleting;
     string? errorMessage;
 
     [Parameter]
-    public Action OnDelete { get; set; }
+    public Action OnDelete { get; set; } = default!;
 
     [CascadingParameter]
-    public ProductDetailsState State{ get; set; }
+    public ProductDetailsState State { get; set; } = default!;
 
     public void Open()
     {
-        modal.Open();
+        errorMessage = null;
+        isOpen = true;
+        StateHasChanged();
     }
+
+    void Close() => isOpen = false;
 
     async Task Delete()
     {
         isDeleting = true;
-        StateHasChanged();
-
         var result = await State.Delete();
+        isDeleting = false;
+
         if (result.IsSuccess)
         {
-            modal.Close();
+            isOpen = false;
             OnDelete.Invoke();
         }
         else
         {
             errorMessage = result.Error.Message;
-            isDeleting = false;
-            StateHasChanged();
         }
-    }
-
-    void Retry()
-    {
-        errorMessage = null;
-        StateHasChanged();
     }
 }

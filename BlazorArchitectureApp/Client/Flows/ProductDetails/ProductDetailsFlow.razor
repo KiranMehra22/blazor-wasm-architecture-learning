@@ -1,67 +1,54 @@
-﻿@page "/product/{id:int}"
+@page "/product/{Id:int}"
+@page "/product/{Id:int}/{Step}"
 @implements IDisposable
 @inject IProductDeleteAPI ProductDeleteAPI
 @inject EventBus EventBus
 @using BlazorArchitectureApp.Client.Flows.ProductDetails.Pages
 @using BlazorArchitectureApp.Client.Flows.ProductDetails.Pages.UpdateProductPage
-@using Cypher.SeedWorks
+
 @if (hasError)
 {
- <h3>Errors</h3>
- <p>Unable to find product with Id @Id</p>
-} else if(state !=null){
-<CascadingValue Value="state">
-    <AppFlow Routes="routes" BaseUrl=@("product/"+Id) >
-    </AppFlow>
-</CascadingValue>
+    <div class="alert alert-danger">Unable to find product with Id @Id.</div>
+}
+else if (state is not null)
+{
+    <CascadingValue Value="state">
+        @if (Step == "update")
+        {
+            <UpdateProductPage />
+        }
+        else
+        {
+            <ProductDetailsPage />
+        }
+    </CascadingValue>
+}
+else
+{
+    <Loader />
+}
 
-}else
-    {
-        <CircularLoader></CircularLoader>
-    }
-    @code {
+@code {
     [CascadingParameter]
-    ProductState ProductState { get; set; }
+    ProductState ProductState { get; set; } = default!;
 
     [Parameter]
     public int Id { get; set; }
 
-    //[Parameter]
-    //public string? Route{ get; set; }
+    [Parameter]
+    public string? Step { get; set; }
 
-    Dictionary<string, RenderFragment> routes = new Dictionary<string, RenderFragment>
-    {
-        { string.Empty,
-            __builder  => {
-                <ProductDetailsPage></ProductDetailsPage>
-            }
-        },
-        { "update", 
-            __builder  => {
-                <UpdateProductPage></UpdateProductPage>
-            } 
-        }
-    };
-
-    ProductDetailsState state;
-    bool hasError = false;
+    ProductDetailsState? state;
+    bool hasError;
 
     protected override async Task OnInitializedAsync()
     {
         var product = await ProductState.GetProduct(Id);
         if (product.IsSuccess)
-        {
-            state = new ProductDetailsState(product.Value, EventBus,ProductDeleteAPI);
-        }
+            state = new ProductDetailsState(product.Value, EventBus, ProductDeleteAPI);
         else
-        {
             hasError = true;
-        }
     }
 
-    public void Dispose()
-    {
-        state.Dispose();    
-    }
-
+    public void Dispose() => state?.Dispose();
 }

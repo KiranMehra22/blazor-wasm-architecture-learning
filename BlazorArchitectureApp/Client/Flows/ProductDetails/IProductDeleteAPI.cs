@@ -1,4 +1,3 @@
-﻿using Zero.SharedKernel.Types.Result;
 
 namespace BlazorArchitectureApp.Client.Flows.ProductDetails
 {

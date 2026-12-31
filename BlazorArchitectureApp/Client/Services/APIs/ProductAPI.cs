@@ -1,18 +1,16 @@
-﻿using BlazorArchitectureApp.Client.Flows.ProductDetails;
+using BlazorArchitectureApp.Client.Flows.ProductDetails;
 using BlazorArchitectureApp.Client.Flows.ProductDetails.Pages.UpdateProductPage;
 using BlazorArchitectureApp.Models;
 using BlazorArchitectureApp.Shared.Models;
 using BlazorArchitectureApp.States;
-using Cypher.SeedWorks;
-using Zero.SharedKernel.Types.Result;
 
 namespace BlazorArchitectureApp.Client.Services.APIs
 {
     public class ProductAPI : IProductAPI, IProductUpdateAPI, IProductDeleteAPI
     {
-        private readonly APIHelper _apiHelper;
+        private readonly ApiClient _apiHelper;
 
-        public ProductAPI(APIHelper apiHelper)
+        public ProductAPI(ApiClient apiHelper)
         {
             _apiHelper = apiHelper;
         }

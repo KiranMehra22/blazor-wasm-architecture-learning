@@ -1,8 +1,6 @@
-﻿using BlazorArchitectureApp.Client.Flows.ProductDetails.Events;
+using BlazorArchitectureApp.Client.Flows.ProductDetails.Events;
 using BlazorArchitectureApp.Models;
 using BlazorArchitectureApp.Shared.Models;
-using Cypher.SeedWorks;
-using Zero.SharedKernel.Types.Result;
 
 namespace BlazorArchitectureApp.Client.Flows.ProductDetails.Pages.UpdateProductPage
 {

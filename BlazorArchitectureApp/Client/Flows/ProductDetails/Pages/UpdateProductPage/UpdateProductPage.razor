@@ -1,41 +1,50 @@
-﻿@using Cypher.SeedWorks
-@inject NavigationManager NavigationManager
+@implements IDisposable
+@inject NavigationManager Navigation
 @inject EventBus EventBus
 @inject IProductUpdateAPI ProductUpdateAPI
-<div class="container">
-    <h3 class="text-center pb-10 pt-4">Update Product Details</h3>
-    @if (!string.IsNullOrEmpty(errorMessage))
-    {
-        <div class="container-bg-danger-1 p-4 rounded-3">@errorMessage</div>
-    }
-    <div class="row gx-14">
-       
-            <div class="col-6">
-                <InputField Invalid=State.Title.IsFailure @bind-Value=Title Placeholder="Enter name of the product">
-                   <Label>Product Title</Label>
-                   <Message>@(State.Title.IsFailure ? State.Title.Error.Message : string.Empty)</Message>
-                </InputField>
-            </div>
-           <div class="col-6">
-                <InputField Invalid=@State.Price.IsFailure @bind-Value=Price Placeholder="Enter price of the product" InputType="InputFieldType.Number">
-                   <Label>Price</Label>
-                   <Message>@(State.Price.IsFailure ? State.Price.Error.Message : string.Empty)</Message>
-                </InputField>
-            </div>
-            <div class="col-12">
-                <TextArea Invalid=@State.Description.IsFailure @bind-Value=Description Placeholder="Enter description of the product">
-                   <Label>Description</Label>
-                   <Message>@(State.Description.IsFailure ? State.Description.Error.Message : string.Empty)</Message>
-                </TextArea>
-            </div>
+
+<h1 class="h4 text-center mb-4">Update Product Details</h1>
+
+@if (errorMessage is not null)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label for="title" class="form-label">Product title</label>
+        <input id="title" type="text" class="form-control @Css(State.Title.IsFailure)" placeholder="Enter product title" value="@Title" @oninput='e => Title = e.Value?.ToString() ?? ""' />
+        @if (State.Title.IsFailure)
+        {
+            <div class="invalid-feedback d-block">@State.Title.Error.Message</div>
+        }
     </div>
-    <div class="row justify-content-center mt-8">
-         <div class="col-6">
-                <Button Variant="Cypher.Components.ButtonVariant.Primary" OnClick=Update Disabled=@(!State.IsValid || isUpdating) FullWidth>@(isUpdating?"Updating": "Update")</Button>
-         </div>
+    <div class="col-md-6">
+        <label for="price" class="form-label">Price</label>
+        <input id="price" type="number" class="form-control @Css(State.Price.IsFailure)" placeholder="Enter price" value="@Price" @oninput='e => Price = e.Value?.ToString() ?? ""' />
+        @if (State.Price.IsFailure)
+        {
+            <div class="invalid-feedback d-block">@State.Price.Error.Message</div>
+        }
+    </div>
+    <div class="col-12">
+        <label for="description" class="form-label">Description</label>
+        <textarea id="description" rows="4" class="form-control @Css(State.Description.IsFailure)" placeholder="Enter description" value="@Description" @oninput="e => Description = e.Value?.ToString()"></textarea>
+        @if (State.Description.IsFailure)
+        {
+            <div class="invalid-feedback d-block">@State.Description.Error.Message</div>
+        }
+    </div>
+    <div class="col-md-6 mx-auto d-grid mt-4">
+        <button type="button" class="btn btn-primary" disabled="@(!State.IsValid || isUpdating)" @onclick="Update">
+            @(isUpdating ? "Updating" : "Update")
+        </button>
     </div>
 </div>
+
 @code {
+    static string Css(bool invalid) => invalid ? "is-invalid" : "";
+
     bool isUpdating = false;
     string? errorMessage;
 
@@ -61,9 +70,6 @@
     }
 
     [CascadingParameter]
-    AppFlow AppFlow { get; set; }
-
-    [CascadingParameter]
     ProductDetailsState DetailsState { get; set; }
 
     private UpdateProductState State{ get; set; }
@@ -75,9 +81,10 @@
         State.OnChange += StateHasChanged;
     }
 
-    protected override void OnAfterRender(bool firstRender)
+    public void Dispose()
     {
-        base.OnAfterRender(firstRender);
+        State.OnChange -= StateHasChanged;
+        State.Dispose();
     }
 
     async Task Update()
@@ -87,7 +94,7 @@
         var result = await State.Update();
         if (result.IsSuccess)
         {
-            AppFlow.Back();
+            Navigation.NavigateTo($"product/{DetailsState.Product.Id}");
         }
         else
         {
